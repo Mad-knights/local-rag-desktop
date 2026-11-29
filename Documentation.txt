@@ -1,0 +1,331 @@
+PERSONAL LOCAL AI BOOK ASSISTANT
+
+1. Project Overview
+
+The objective is to develop a locally running, AI-powered desktop application that allows users to upload PDF books and interact with their contents through natural language conversations.
+
+The application should function as a personal AI reading and learning assistant.
+
+Users should be able to upload books, ask questions about their contents, request explanations of complicated topics, generate summaries, and create practice questions.
+
+The application should use Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded books and generate contextual responses using a locally hosted Large Language Model (LLM).
+
+The entire application should run on the user's personal computer without depending on external AI APIs or cloud-based AI services.
+
+This is intended to be a personal desktop application, not a web application.
+
+---
+
+ 2. Primary Objectives
+
+1. Develop a locally running AI chatbot.
+2. Allow users to upload, organize and manage PDF books.
+3. Extract and process text from uploaded PDF documents.
+4. Implement Retrieval-Augmented Generation (RAG) for document-based question answering.
+5. Maintain conversational context across multiple questions.
+6. Provide answers with relevant page references from the original PDF.
+7. Generate summaries, explanations and practice questions.
+8. Develop a simple, modern and user-friendly desktop graphical interface.
+9. Ensure that document processing, retrieval and AI inference happen locally.
+10. Optimize the application to run efficiently on hardware with limited GPU memory.
+
+---
+
+ 3. Target Platform and Hardware
+
+The initial application should be developed specifically for the following computer:
+
+- Operating System: Windows 11, 64-bit
+- Processor: AMD Ryzen 7 6800H
+- RAM: 16 GB
+- GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+- GPU VRAM: 4 GB
+- Available Storage: Approximately 140 GB
+
+The application must be optimized for this hardware.
+
+Avoid unnecessarily large AI models, excessive memory consumption and resource-intensive background operations.
+
+The application should be capable of using GPU acceleration when available, with CPU fallback where necessary.
+
+---
+
+ 4. Core Functional Requirements
+
+ 4.1 PDF Book Management
+
+Users should be able to:
+
+- Upload PDF books from their computer.
+- Add multiple books to their personal library.
+- View uploaded books.
+- Remove books from the library.
+- View book names, file sizes and page counts.
+- Select a particular book before starting a conversation.
+- Maintain previously processed books without processing them again unnecessarily.
+
+The application should store uploaded documents and their processed data locally.
+
+ 4.2 PDF Text Extraction
+
+The system should extract text from uploaded PDF documents.
+
+Requirements:
+
+- Extract text page by page.
+- Preserve page numbers.
+- Handle large PDF documents.
+- Clean unnecessary whitespace and formatting.
+- Handle empty pages and extraction errors.
+- Preserve paragraph boundaries where possible.
+
+Initially, prioritize text-based PDFs.
+
+Scanned PDF support through OCR can be introduced as a later enhancement.
+
+ 4.3 Document Processing and RAG
+
+Implement a Retrieval-Augmented Generation architecture.
+
+Processing pipeline:
+
+1. Extract text from the PDF.
+2. Divide the extracted text into smaller chunks.
+3. Maintain metadata for each chunk, including book name and original PDF page number.
+4. Generate vector embeddings for the chunks.
+5. Store embeddings and metadata in a local vector database.
+6. Convert user questions into embeddings.
+7. Retrieve the most relevant document chunks.
+8. Pass the retrieved context to the local LLM.
+9. Generate an answer based on the retrieved information.
+
+The system should not send the entire book to the LLM for every question.
+
+It should retrieve only the relevant information.
+
+ 4.4 AI Question Answering
+
+The chatbot should allow users to ask questions about uploaded books.
+
+Examples:
+
+- What is this chapter about?
+- Explain supervised learning in simple terms.
+- What are the differences between TCP and UDP?
+- Explain the concept discussed on page 45.
+- Give me an example of this concept.
+- Explain the previous answer in simpler language.
+
+The chatbot should:
+
+- Generate contextual answers.
+- Use retrieved book content as its primary information source.
+- Avoid inventing information that is not supported by the book.
+- Clearly indicate when an answer cannot be found in the uploaded material.
+- Provide relevant page references.
+- Support follow-up questions.
+
+ 4.5 Conversational Memory
+
+The chatbot should maintain context during a conversation.
+
+Example:
+
+User: Explain supervised learning.
+
+AI: Supervised learning is a machine learning technique...
+
+User: Give me an example.
+
+AI: An example is predicting house prices using labelled training data...
+
+User: What are its disadvantages?
+
+AI: Its disadvantages include...
+
+The chatbot should understand that follow-up questions refer to the previously discussed topic.
+
+Conversation history should be stored locally so users can revisit previous conversations.
+
+ 4.6 Summarization
+
+Users should be able to request:
+
+- Summary of an entire book.
+- Chapter-wise summaries.
+- Section-wise summaries.
+- Short summaries.
+- Detailed explanations.
+- Important points and key takeaways.
+
+For large books, summaries should be generated progressively using retrieved sections rather than sending the entire book into the model context.
+
+ 4.7 Practice Question Generation
+
+The application should generate questions based on uploaded books.
+
+Supported question types:
+
+- Multiple-choice questions (MCQs).
+- Short-answer questions.
+- Long-answer questions.
+- Important examination questions.
+- True or false questions.
+
+The system should also generate answers and explanations for the questions.
+
+Users should be able to specify the chapter or topic from which questions should be generated.
+
+ 4.8 Source References
+
+Every document-based answer should ideally include its source.
+
+For example:
+
+Answer:
+Supervised learning is a machine learning approach in which a model learns from labelled training data.
+
+Source:
+Book: Introduction to Machine Learning
+Page: 45
+
+Clicking the source should ideally open the relevant page in the PDF viewer.
+
+---
+
+ 5. Graphical User Interface Requirements
+
+The application must be a native desktop application.
+
+It must NOT be developed as a website or require opening a browser.
+
+The GUI should be modern, minimalistic and easy to navigate.
+
+Suggested interface components:
+
+ A. Main Dashboard
+
+- Application name and logo.
+- Book library.
+- Upload PDF button.
+- Recently opened books.
+- Previously saved conversations.
+- Application settings.
+
+ B. Book Library
+
+Display uploaded books in a clean layout.
+
+Each book should display:
+
+- Book cover or PDF icon.
+- Book title.
+- Number of pages.
+- Processing status.
+- Last accessed date.
+
+ C. Chat Interface
+
+The main conversation interface should contain:
+
+- User messages.
+- AI responses.
+- Message input field.
+- Send button.
+- Loading indicator.
+- Clear conversation option.
+- Source references.
+- New conversation option.
+
+ D. PDF Viewer
+
+Provide an integrated PDF viewer.
+
+Users should be able to:
+
+- Read uploaded books.
+- Navigate between pages.
+- Zoom in and out.
+- Jump to a referenced page from an AI response.
+
+ E. Settings
+
+Provide options to:
+
+- Select the available local AI model.
+- Configure response generation settings.
+- View storage usage.
+- Manage uploaded books.
+- Manage conversation history.
+
+---
+
+ 6. Privacy and Offline Requirements
+
+Privacy is an important requirement.
+
+The application should:
+
+- Run AI inference locally.
+- Store uploaded books locally.
+- Store embeddings locally.
+- Store conversations locally.
+- Avoid sending document contents to external APIs.
+- Avoid requiring an internet connection during normal usage.
+
+Internet connectivity may be required during initial installation and model downloads.
+
+Once all dependencies and models are installed, the application should work offline.
+
+---
+
+ 7. Performance Requirements
+
+The application must be optimized for the target hardware.
+
+Important considerations:
+
+- Use a relatively small quantized LLM.
+- Avoid loading unnecessary models into GPU memory.
+- Use CPU-based embeddings if GPU memory becomes limited.
+- Process large PDFs efficiently.
+- Use background workers for PDF processing.
+- Keep the GUI responsive during AI generation.
+- Cache processed document embeddings.
+- Avoid reprocessing previously indexed books.
+
+The initial target is a small local model in the 4B parameter range.
+
+---
+
+ 8. Expected Final Product
+
+The final product should be a standalone Windows desktop application.
+
+A user should be able to:
+
+1. Open the application from the Windows desktop.
+2. Upload one or more PDF books.
+3. Wait for document processing.
+4. Select a book.
+5. Start a conversation.
+6. Ask multiple questions.
+7. Receive contextual answers with page references.
+8. Generate summaries and practice questions.
+9. Revisit previous conversations.
+
+The application should not require programming knowledge to operate.
+
+---
+
+ 9. Development Approach
+
+Develop the application incrementally.
+
+Do not attempt to implement every feature simultaneously.
+
+First establish a working desktop application with PDF upload, text extraction and basic RAG-based question answering.
+
+After confirming that the core functionality works, introduce conversational memory, PDF viewing, summarization and question generation.
+
+Prioritize functionality, reliability and efficient resource utilization over unnecessary visual complexity.

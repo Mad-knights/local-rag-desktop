@@ -1,0 +1,56 @@
+{
+  "startup": {
+    "startup_ms": 106.08,
+    "python_heap_mb": 0.55,
+    "python_heap_peak_mb": 0.63,
+    "process_rss_mb": 87.7,
+    "process_peak_rss_mb": 87.7
+  },
+  "pdf_extraction": {
+    "pages": 25,
+    "characters": 12141,
+    "duration_ms": 26.51,
+    "pages_per_second": 943.0,
+    "peak_python_mb": 0.03
+  },
+  "chunking": {
+    "chunk_count": 7,
+    "duration_ms": 0.56,
+    "chunks_per_second": 12500.0,
+    "peak_python_mb": 0.02
+  },
+  "embedding_persistence": {
+    "chunk_count": 7,
+    "duration_ms": 0.4,
+    "throughput_chunks_per_sec": 17500.0
+  },
+  "faiss": {
+    "index_build_ms": 4.38,
+    "vector_count": 7,
+    "num_searches": 50,
+    "avg_search_latency_ms": 1.195
+  },
+  "fts5": {
+    "num_searches": 50,
+    "avg_search_latency_ms": 0.068
+  },
+  "hybrid_retrieval": {
+    "num_queries": 50,
+    "avg_latency_ms": 1.415
+  },
+  "rag_preparation": {
+    "iterations": 20,
+    "avg_prep_latency_ms": 2.203
+  },
+  "phase11_preparation": {
+    "avg_summary_prep_ms": 1.735,
+    "avg_explanation_prep_ms": 1.704,
+    "avg_mcq_prep_ms": 1.73
+  },
+  "memory_stress_20_cycles": {
+    "initial_rss_mb": 93.23,
+    "final_rss_mb": 94.45,
+    "delta_rss_mb": 1.22,
+    "peak_rss_mb": 94.57
+  }
+}
