@@ -318,3 +318,7 @@ python -m app.main
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+
+<img width="1502" height="982" alt="image" src="https://github.com/user-attachments/assets/d24927a5-869d-46d6-af81-e7ee21e51a77" />
+
