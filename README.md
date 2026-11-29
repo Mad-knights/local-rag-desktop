@@ -1,3 +1,6 @@
+# local-rag-desktop
+A desktop app that lets you ask questions about your PDF without ever going online. It finds the relevant pages, answers with citations. Runs on a local Ollama model.
+
 # Personal Local AI Book Assistant
 
 A native Windows desktop application for organizing local PDF books and interacting with their contents fully offline using Retrieval-Augmented Generation (RAG) and a local LLM.
