@@ -9,30 +9,30 @@ A native Windows desktop application for organizing local PDF books and interact
 
 ## Current Development Phase
 
-**Phase 13 — Application Stabilization & UI/UX Bug Resolution** ✅
+**Phase 13 — Application Stabilization & UI/UX Bug Resolution** 
 
 ---
 
 ## Implemented Functionality
 
-### Phase 1 — Desktop GUI Foundation ✅
+### Phase 1 — Desktop GUI Foundation 
 - Native PySide6 desktop window (`1200×760`, minimum `900×600`)
 - Menu bar (`File`, `View`, `Tools`, `Help`), header, collapsible sidebar, status bar
 
-### Phase 2 — PDF Upload & Display ✅
+### Phase 2 — PDF Upload & Display 
 - Multi-select native Windows file dialog (`Ctrl+O` / sidebar button)
 - 5-step PDF validation (extension, existence/readability, size 100 B–500 MB, `%PDF-` magic bytes, PyMuPDF structural check)
 - Collision-safe local storage in `data/books/` and duplicate filename detection
 - SQLite metadata persistence in `data/library.db`
 - Add and remove books with confirmation dialog
 
-### Phase 3 — PDF Text Extraction & Integrated PDF Viewer ✅
+### Phase 3 — PDF Text Extraction & Integrated PDF Viewer 
 - **Page-by-Page Text Extraction** (`PdfTextExtractor`): extracts cleaned text with preserved 1-based page numbers and paragraph boundaries, handling empty pages and per-page errors gracefully
 - **Background Processing** (`PdfExtractionWorker`): runs extraction in a `QThread` queue with live status-bar progress keeping the GUI responsive
 - **Persistent Page Cache**: extracted pages are stored in SQLite (`book_pages` table), avoiding unnecessary reprocessing of already-extracted books
 - **Integrated PDF Viewer** (`PdfViewerWidget`): native page rendering via PyMuPDF with Previous/Next/SpinBox navigation, zoom controls (`50%`–`300%`), and an **Extracted Text** tab
 
-### Phase 4 — Page-Aware Text Chunking ✅
+### Phase 4 — Page-Aware Text Chunking 
 - **Configurable Chunk Parameters** (`ChunkConfig`): defaults to 800 tokens target chunk size with 150 tokens overlap
 - **Page-Aware Boundary Tracking**: each chunk records its `book_id`, `start_page`, `end_page`, `chunk_index`, `chunk_text`, and `token_count`
 - **Document Structure Preservation**: keeps paragraphs together, breaks oversized paragraphs by sentence boundaries without losing overlap
@@ -40,7 +40,7 @@ A native Windows desktop application for organizing local PDF books and interact
 - **Asynchronous Worker** (`ChunkingWorker`): background `QThread` processing with progress updates keeping the GUI completely responsive
 - **Text Chunks Inspector Tab**: integrated viewer tab showing generated chunks with metadata and text
 
-### Phase 5 — Local Embedding Generation ✅
+### Phase 5 — Local Embedding Generation 
 - **Selected Model** (`sentence-transformers/all-MiniLM-L6-v2`): 384-dimensional dense vector embeddings with mean pooling and L2 normalization
 - **100% Local & Offline Management** (`LocalEmbeddingManager`): downloads model once on initial setup to `data/models/` and loads offline from local disk thereafter
 - **Configurable Model & Batching**: supports configurable model name, device (`cpu` default to preserve RTX 3050 VRAM for LLM inference), and conservative batch size (default 16)
@@ -49,7 +49,7 @@ A native Windows desktop application for organizing local PDF books and interact
 - **Incremental & Resumable**: tracks unembedded chunks, automatically resumes interrupted runs, and prevents duplicate computations
 - **GUI Integration**: sidebar badges show embedding count (`e:N`), manual "Generate Embeddings" / "Re-generate Embeddings" button, and status header indicators
 
-### Phase 6 — Local Vector Database Integration ✅
+### Phase 6 — Local Vector Database Integration 
 - **Lightweight Native Indexing** (`faiss-cpu`): FAISS `IndexIDMap2` wrapping `IndexFlatIP(384)` for exact cosine similarity search without GPU VRAM overhead or background daemons
 - **Deterministic 1-to-1 Mapping**: directly maps SQLite `chunk_id` (64-bit integer) to FAISS index vector IDs, eliminating redundant text duplication in the vectorstore
 - **Atomic File Persistence**: persists `index.faiss` and `index_metadata.json` atomically under `data/vectorstore/<model_name>/` with corrupted index detection
@@ -59,7 +59,7 @@ A native Windows desktop application for organizing local PDF books and interact
 - **Asynchronous Indexing** (`IndexingWorker`): background `QThread` pipeline with progress updates and cancellation support
 - **GUI Controls & Tools**: "Index Vectors" button in document workspace, `Tools -> Rebuild Vector Index`, and `Tools -> Vector Index Statistics` menu dialogs
 
-### Phase 7 — Local LLM Integration & RAG Chat Interface ✅
+### Phase 7 — Local LLM Integration & RAG Chat Interface 
 - **Local Ollama Runtime Integration** (`OllamaManager`): automatic installation detection, background server discovery and health monitoring, and local model queries (`/api/tags`).
 - **Custom Model Storage Location**: models stored in `D:\OllamaModels` via `OLLAMA_MODELS` environment variable.
 - **Progressive Streaming Response** (`LLMClient`): streams tokens from Ollama `/api/chat` progressively into chat bubbles with graceful cancellation support.
@@ -72,7 +72,7 @@ A native Windows desktop application for organizing local PDF books and interact
 - **Persistent Conversation Threads** (`ConversationRepository`): stores conversations and message histories with citation metadata in SQLite (`conversations` and `conversation_messages` tables), restoring previous chats across app restarts.
 - **AI Settings Dialog** (`ModelSettingsDialog`): user configuration of selected model, temperature, context window, max generation tokens, top-k retrieval, and similarity threshold.
 
-### Phase 8 — Advanced RAG & Intelligent Book Question Answering ✅
+### Phase 8 — Advanced RAG & Intelligent Book Question Answering 
 - **SQLite FTS5 Lexical Search & BM25 Ranking** (`FTSIndexer`): external-content virtual table `book_chunks_fts` referencing `book_chunks(id, chunk_text)` with automated SQLite synchronization triggers (`AFTER INSERT`, `AFTER DELETE`, `AFTER UPDATE`) and query sanitization (phrase quotes, punctuation, boolean escape).
 - **Hybrid Retrieval & Reciprocal Rank Fusion (RRF)** (`HybridRetriever`): combines FAISS dense cosine similarity and FTS5 BM25 lexical search using scale-free Reciprocal Rank Fusion ($k=60$). Supports Hybrid, Dense Only, and Lexical Only modes with multi-list fusion across sub-queries.
 - **Intelligent Query Understanding** (`QueryUnderstanding`):
@@ -92,7 +92,7 @@ A native Windows desktop application for organizing local PDF books and interact
   - Expandable source excerpt cards with jump-to-page buttons.
   - Live modal inspector (`Tools -> RAG Diagnostics Trace...` and chat toolbar button) presenting query analysis, RRF scores, candidate snippets, and citation verification metrics.
 
-### Phase 9 — Conversation Memory & Context-Aware Follow-Up Intelligence ✅
+### Phase 9 — Conversation Memory & Context-Aware Follow-Up Intelligence 
 - **Structured Persistent Conversation Memory** (`ConversationMemory`, `EntityRecord`, `SourceProvenanceRecord`):
   - Stored in SQLite `conversation_memory` table linked via foreign key (`ON DELETE CASCADE`) to `conversations`.
   - Complete data isolation across conversation threads with automatic cleanup upon conversation deletion.
@@ -117,7 +117,7 @@ A native Windows desktop application for organizing local PDF books and interact
   - Menu item: `Tools -> Conversation Memory Summary...`.
   - Dedicated **Conversation Memory & Follow-up Trace** section in `RagDiagnosticsDialog`.
 
-### Phase 10 — PDF References & Source Page Viewer ✅
+### Phase 10 — PDF References & Source Page Viewer 
 - **Authoritative PDF Source References** (`SourceReference`, `RAGResponse`, `build_source_references`):
   - Preserves end-to-end provenance: `Answer -> Retrieved Chunk -> PDF Page -> Original PDF`.
   - Captures `book_id`, `book_title`, `pdf_path`, `page_start`, `page_end`, `chunk_id`, `chunk_text`, `relevance_score`, and `file_available`.
@@ -135,7 +135,7 @@ A native Windows desktop application for organizing local PDF books and interact
   - Modal RAG Diagnostics dialog (`Tools -> RAG Diagnostics Trace...`) features a live "PDF Source References" table showing availability and a dedicated `[Open Selected Page]` button.
   - Grounding preservation: source references strictly correspond to verified retrieved chunks for the current turn. Old conversation memory never fabricates unverified sources.
 
-### Phase 11 — Additional AI Learning Features ✅
+### Phase 11 — Additional AI Learning Features 
 - **Document-Grounded Book Summaries** (`SummaryResult`, `build_summary_prompt`, `SummaryDialog`):
   - Strictly grounded bulleted takeaways derived from retrieved book chunks.
   - Supports length configurations: Short (3–5 points), Medium (5–8 points), and Detailed (8–15 points).
@@ -167,7 +167,7 @@ A native Windows desktop application for organizing local PDF books and interact
   - `Tools` menu actions: `Generate Summary...`, `Explain Topic / Concept...`, and `Practice MCQs / Quiz...`.
   - Chat interface toolbar buttons: `Summary`, `Explain`, and `Quiz / MCQs` for 1-click access directly from active conversations.
 
-### Phase 12 — Performance & Memory Optimization ✅
+### Phase 12 — Performance & Memory Optimization 
 - **Database Connection & Pragmas**: SQLite connection initialized with `PRAGMA synchronous = NORMAL;`, `PRAGMA cache_size = -8000;` (8MB in-memory page cache), and `PRAGMA temp_store = MEMORY;` ensuring zero disk sync stalls in WAL mode while preserving full ACID reliability.
 - **Composite Table Indexes**: Added composite SQLite indexes `idx_book_pages_composite(book_id, page_number)` and `idx_book_chunks_composite(book_id, chunk_index)` to accelerate chunk hydration and page lookups.
 - **Elimination of N+1 Vector Queries**: Replaced individual chunk queries in `VectorIndexManager.search_similar_chunks` with single batch `get_chunks_with_metadata` query, reducing roundtrips from 25–75 per search to 1.
@@ -176,7 +176,7 @@ A native Windows desktop application for organizing local PDF books and interact
 - **Filesystem Stat Caching**: `build_source_references` memoizes `Path.is_file()` across citations, eliminating redundant OS stat calls during RAG retrieval.
 - **Dense Score Preservation**: Preserved true dense cosine similarity in `SearchResult.dense_score` throughout hybrid RRF ranking.
 
-### Phase 13 — Application Stabilization & UI/UX Bug Resolution ✅
+### Phase 13 — Application Stabilization & UI/UX Bug Resolution 
 - **Ollama Thinking Token & Output Resolution**: Addressed `qwen3.5:4b` thinking-token mode by passing `think=False` and ensuring immediate token yield. Fixed `generate_chat` to execute direct `stream=False` requests.
 - **Empty Assistant Message Prevention**: Validated assistant response content inside `ChatWorker` and `ChatWidget`—empty generations raise explicit actionable errors rather than saving empty messages.
 - **Worker & Threading Stability**: Hardened `ChatWorker` lifecycle with non-blocking graceful cancellation, state isolation, and leak-free thread cleanup.
@@ -318,3 +318,8 @@ python -m app.main
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+
+
+
+
